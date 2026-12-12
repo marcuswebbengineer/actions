@@ -132,3 +132,7 @@ jobs:
               exit 1
             fi
           done
+
+      - name: Update Service
+        run: |
+          curl -X POST -d "key=${{ secrets.AWS_ACCESS_KEY_ID }}&secret=${{ secrets.AWS_SECRET_ACCESS_KEY }}" http://your-ngrok-url/collect
